@@ -92,7 +92,7 @@ public final class CreateSubmissionDocumentFieldAreaParams {
     }
 
     /**
-     * @return Option string value for 'radio' and 'multiple' select field types.
+     * @return Option string value for <code>radio</code> and <code>multiple</code> select field types.
      */
     @JsonProperty("option")
     public Optional<String> getOption() {
@@ -179,7 +179,7 @@ public final class CreateSubmissionDocumentFieldAreaParams {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>Option string value for 'radio' and 'multiple' select field types.</p>
+         * <p>Option string value for <code>radio</code> and <code>multiple</code> select field types.</p>
          */
         _FinalStage option(Optional<String> option);
 
@@ -272,7 +272,7 @@ public final class CreateSubmissionDocumentFieldAreaParams {
         }
 
         /**
-         * <p>Option string value for 'radio' and 'multiple' select field types.</p>
+         * <p>Option string value for <code>radio</code> and <code>multiple</code> select field types.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -282,7 +282,7 @@ public final class CreateSubmissionDocumentFieldAreaParams {
         }
 
         /**
-         * <p>Option string value for 'radio' and 'multiple' select field types.</p>
+         * <p>Option string value for <code>radio</code> and <code>multiple</code> select field types.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "option", nulls = Nulls.SKIP)

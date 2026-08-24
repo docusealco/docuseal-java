@@ -125,7 +125,7 @@ public final class CreateTemplateDocumentFieldParams {
     }
 
     /**
-     * @return An array of option values for 'select' field type.
+     * @return An array of option values for <code>select</code> field type.
      */
     @JsonProperty("options")
     public Optional<List<String>> getOptions() {
@@ -330,7 +330,7 @@ public final class CreateTemplateDocumentFieldParams {
         }
 
         /**
-         * <p>An array of option values for 'select' field type.</p>
+         * <p>An array of option values for <code>select</code> field type.</p>
          */
         @JsonSetter(value = "options", nulls = Nulls.SKIP)
         public Builder options(Optional<List<String>> options) {

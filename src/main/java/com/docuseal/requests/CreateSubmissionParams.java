@@ -101,7 +101,7 @@ public final class CreateSubmissionParams {
     }
 
     /**
-     * @return Pass 'random' to send signature request emails to all parties right away. The order is 'preserved' by default so the second party will receive a signature request email only after the document is signed by the first party.
+     * @return Pass <code>random</code> to send signature request emails to all parties right away. The order is <code>preserved</code> by default so the second party will receive a signature request email only after the document is signed by the first party.
      */
     @JsonProperty("order")
     public Optional<SubmittersOrder> getOrder() {
@@ -242,7 +242,7 @@ public final class CreateSubmissionParams {
         _FinalStage sendSms(Boolean sendSms);
 
         /**
-         * <p>Pass 'random' to send signature request emails to all parties right away. The order is 'preserved' by default so the second party will receive a signature request email only after the document is signed by the first party.</p>
+         * <p>Pass <code>random</code> to send signature request emails to all parties right away. The order is <code>preserved</code> by default so the second party will receive a signature request email only after the document is signed by the first party.</p>
          */
         _FinalStage order(Optional<SubmittersOrder> order);
 
@@ -502,7 +502,7 @@ public final class CreateSubmissionParams {
         }
 
         /**
-         * <p>Pass 'random' to send signature request emails to all parties right away. The order is 'preserved' by default so the second party will receive a signature request email only after the document is signed by the first party.</p>
+         * <p>Pass <code>random</code> to send signature request emails to all parties right away. The order is <code>preserved</code> by default so the second party will receive a signature request email only after the document is signed by the first party.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -512,7 +512,7 @@ public final class CreateSubmissionParams {
         }
 
         /**
-         * <p>Pass 'random' to send signature request emails to all parties right away. The order is 'preserved' by default so the second party will receive a signature request email only after the document is signed by the first party.</p>
+         * <p>Pass <code>random</code> to send signature request emails to all parties right away. The order is <code>preserved</code> by default so the second party will receive a signature request email only after the document is signed by the first party.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "order", nulls = Nulls.SKIP)

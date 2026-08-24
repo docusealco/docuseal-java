@@ -110,7 +110,7 @@ public final class CreateSubmissionFromHtmlParams {
     }
 
     /**
-     * @return Pass 'random' to send signature request emails to all parties right away. The order is 'preserved' by default so the second party will receive a signature request email only after the document is signed by the first party.
+     * @return Pass <code>random</code> to send signature request emails to all parties right away. The order is <code>preserved</code> by default so the second party will receive a signature request email only after the document is signed by the first party.
      */
     @JsonProperty("order")
     public Optional<SubmittersOrder> getOrder() {
@@ -333,7 +333,7 @@ public final class CreateSubmissionFromHtmlParams {
         }
 
         /**
-         * <p>Pass 'random' to send signature request emails to all parties right away. The order is 'preserved' by default so the second party will receive a signature request email only after the document is signed by the first party.</p>
+         * <p>Pass <code>random</code> to send signature request emails to all parties right away. The order is <code>preserved</code> by default so the second party will receive a signature request email only after the document is signed by the first party.</p>
          */
         @JsonSetter(value = "order", nulls = Nulls.SKIP)
         public Builder order(Optional<SubmittersOrder> order) {

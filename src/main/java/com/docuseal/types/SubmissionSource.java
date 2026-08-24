@@ -7,6 +7,8 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class SubmissionSource {
+    public static final SubmissionSource SELF = new SubmissionSource(Value.SELF, "self");
+
     public static final SubmissionSource EMBED = new SubmissionSource(Value.EMBED, "embed");
 
     public static final SubmissionSource INVITE = new SubmissionSource(Value.INVITE, "invite");
@@ -16,6 +18,8 @@ public final class SubmissionSource {
     public static final SubmissionSource BULK = new SubmissionSource(Value.BULK, "bulk");
 
     public static final SubmissionSource API = new SubmissionSource(Value.API, "api");
+
+    public static final SubmissionSource MCP = new SubmissionSource(Value.MCP, "mcp");
 
     private final Value value;
 
@@ -49,6 +53,8 @@ public final class SubmissionSource {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case SELF:
+                return visitor.visitSelf();
             case EMBED:
                 return visitor.visitEmbed();
             case INVITE:
@@ -59,6 +65,8 @@ public final class SubmissionSource {
                 return visitor.visitBulk();
             case API:
                 return visitor.visitApi();
+            case MCP:
+                return visitor.visitMcp();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -68,6 +76,8 @@ public final class SubmissionSource {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static SubmissionSource valueOf(String value) {
         switch (value) {
+            case "self":
+                return SELF;
             case "embed":
                 return EMBED;
             case "invite":
@@ -78,6 +88,8 @@ public final class SubmissionSource {
                 return BULK;
             case "api":
                 return API;
+            case "mcp":
+                return MCP;
             default:
                 return new SubmissionSource(Value.UNKNOWN, value);
         }
@@ -92,7 +104,11 @@ public final class SubmissionSource {
 
         EMBED,
 
+        MCP,
+
         LINK,
+
+        SELF,
 
         UNKNOWN
     }
@@ -106,7 +122,11 @@ public final class SubmissionSource {
 
         T visitEmbed();
 
+        T visitMcp();
+
         T visitLink();
+
+        T visitSelf();
 
         T visitUnknown(String unknownType);
     }

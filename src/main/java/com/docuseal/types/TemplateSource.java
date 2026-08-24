@@ -13,6 +13,8 @@ public final class TemplateSource {
 
     public static final TemplateSource API = new TemplateSource(Value.API, "api");
 
+    public static final TemplateSource MCP = new TemplateSource(Value.MCP, "mcp");
+
     private final Value value;
 
     private final String string;
@@ -51,6 +53,8 @@ public final class TemplateSource {
                 return visitor.visitNative();
             case API:
                 return visitor.visitApi();
+            case MCP:
+                return visitor.visitMcp();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -66,6 +70,8 @@ public final class TemplateSource {
                 return NATIVE;
             case "api":
                 return API;
+            case "mcp":
+                return MCP;
             default:
                 return new TemplateSource(Value.UNKNOWN, value);
         }
@@ -78,6 +84,8 @@ public final class TemplateSource {
 
         EMBED,
 
+        MCP,
+
         UNKNOWN
     }
 
@@ -87,6 +95,8 @@ public final class TemplateSource {
         T visitApi();
 
         T visitEmbed();
+
+        T visitMcp();
 
         T visitUnknown(String unknownType);
     }
