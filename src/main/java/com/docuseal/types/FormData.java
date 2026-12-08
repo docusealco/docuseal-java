@@ -73,7 +73,7 @@ public final class FormData {
 
     private final String submissionUrl;
 
-    private final TemplateSummary template;
+    private final Optional<TemplateSummary> template;
 
     private final FormSubmission submission;
 
@@ -103,7 +103,7 @@ public final class FormData {
             List<Document> documents,
             Optional<String> auditLogUrl,
             String submissionUrl,
-            TemplateSummary template,
+            Optional<TemplateSummary> template,
             FormSubmission submission,
             Map<String, Object> additionalProperties) {
         this.id = id;
@@ -351,8 +351,14 @@ public final class FormData {
         return submissionUrl;
     }
 
-    @JsonProperty("template")
-    public TemplateSummary getTemplate() {
+    /**
+     * @return The template the submission was created from. <code>null</code> when the submission was created without a template.
+     */
+    @JsonIgnore
+    public Optional<TemplateSummary> getTemplate() {
+        if (template == null) {
+            return Optional.empty();
+        }
         return template;
     }
 
@@ -431,6 +437,12 @@ public final class FormData {
     @JsonProperty("audit_log_url")
     private Optional<String> _getAuditLogUrl() {
         return auditLogUrl;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("template")
+    private Optional<TemplateSummary> _getTemplate() {
+        return template;
     }
 
     @java.lang.Override
@@ -556,11 +568,7 @@ public final class FormData {
         /**
          * <p>The submission URL.</p>
          */
-        TemplateStage submissionUrl(@NotNull String submissionUrl);
-    }
-
-    public interface TemplateStage {
-        SubmissionStage template(@NotNull TemplateSummary template);
+        SubmissionStage submissionUrl(@NotNull String submissionUrl);
     }
 
     public interface SubmissionStage {
@@ -715,6 +723,15 @@ public final class FormData {
         _FinalStage auditLogUrl(String auditLogUrl);
 
         _FinalStage auditLogUrl(Nullable<String> auditLogUrl);
+
+        /**
+         * <p>The template the submission was created from. <code>null</code> when the submission was created without a template.</p>
+         */
+        _FinalStage template(Optional<TemplateSummary> template);
+
+        _FinalStage template(TemplateSummary template);
+
+        _FinalStage template(Nullable<TemplateSummary> template);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -726,7 +743,6 @@ public final class FormData {
                     StatusStage,
                     RoleStage,
                     SubmissionUrlStage,
-                    TemplateStage,
                     SubmissionStage,
                     _FinalStage {
         private int id;
@@ -743,9 +759,9 @@ public final class FormData {
 
         private String submissionUrl;
 
-        private TemplateSummary template;
-
         private FormSubmission submission;
+
+        private Optional<TemplateSummary> template = Optional.empty();
 
         private Optional<String> auditLogUrl = Optional.empty();
 
@@ -882,15 +898,8 @@ public final class FormData {
          */
         @java.lang.Override
         @JsonSetter("submission_url")
-        public TemplateStage submissionUrl(@NotNull String submissionUrl) {
+        public SubmissionStage submissionUrl(@NotNull String submissionUrl) {
             this.submissionUrl = Objects.requireNonNull(submissionUrl, "submissionUrl must not be null");
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter("template")
-        public SubmissionStage template(@NotNull TemplateSummary template) {
-            this.template = Objects.requireNonNull(template, "template must not be null");
             return this;
         }
 
@@ -898,6 +907,42 @@ public final class FormData {
         @JsonSetter("submission")
         public _FinalStage submission(@NotNull FormSubmission submission) {
             this.submission = Objects.requireNonNull(submission, "submission must not be null");
+            return this;
+        }
+
+        /**
+         * <p>The template the submission was created from. <code>null</code> when the submission was created without a template.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage template(Nullable<TemplateSummary> template) {
+            if (template.isNull()) {
+                this.template = null;
+            } else if (template.isEmpty()) {
+                this.template = Optional.empty();
+            } else {
+                this.template = Optional.of(template.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The template the submission was created from. <code>null</code> when the submission was created without a template.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage template(TemplateSummary template) {
+            this.template = Optional.ofNullable(template);
+            return this;
+        }
+
+        /**
+         * <p>The template the submission was created from. <code>null</code> when the submission was created without a template.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "template", nulls = Nulls.SKIP)
+        public _FinalStage template(Optional<TemplateSummary> template) {
+            this.template = template;
             return this;
         }
 

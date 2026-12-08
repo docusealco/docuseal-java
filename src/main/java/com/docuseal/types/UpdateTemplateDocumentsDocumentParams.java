@@ -52,7 +52,7 @@ public final class UpdateTemplateDocumentsDocumentParams {
     }
 
     /**
-     * @return Document name. Random uuid will be assigned when not specified.
+     * @return Document name. File name from the URL or template name is used when not specified.
      */
     @JsonProperty("name")
     public Optional<String> getName() {
@@ -164,7 +164,7 @@ public final class UpdateTemplateDocumentsDocumentParams {
         }
 
         /**
-         * <p>Document name. Random uuid will be assigned when not specified.</p>
+         * <p>Document name. File name from the URL or template name is used when not specified.</p>
          */
         @JsonSetter(value = "name", nulls = Nulls.SKIP)
         public Builder name(Optional<String> name) {

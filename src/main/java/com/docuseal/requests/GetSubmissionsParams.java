@@ -121,7 +121,7 @@ public final class GetSubmissionsParams {
     }
 
     /**
-     * @return The unique identifier of the submission to start the list from. It allows you to receive only submissions with an ID greater than the specified value. Pass ID value from the <code>pagination.next</code> response to load the next batch of submissions.
+     * @return The unique identifier of the submission to start the list from. It allows you to receive only submissions with an ID less than the specified value. Pass ID value from the <code>pagination.next</code> response to load the next batch of submissions.
      */
     @JsonProperty("after")
     public Optional<Integer> getAfter() {
@@ -129,7 +129,7 @@ public final class GetSubmissionsParams {
     }
 
     /**
-     * @return The unique identifier of the submission that marks the end of the list. It allows you to receive only submissions with an ID less than the specified value.
+     * @return The unique identifier of the submission that marks the end of the list. It allows you to receive only submissions with an ID greater than the specified value.
      */
     @JsonProperty("before")
     public Optional<Integer> getBefore() {
@@ -319,7 +319,7 @@ public final class GetSubmissionsParams {
         }
 
         /**
-         * <p>The unique identifier of the submission to start the list from. It allows you to receive only submissions with an ID greater than the specified value. Pass ID value from the <code>pagination.next</code> response to load the next batch of submissions.</p>
+         * <p>The unique identifier of the submission to start the list from. It allows you to receive only submissions with an ID less than the specified value. Pass ID value from the <code>pagination.next</code> response to load the next batch of submissions.</p>
          */
         @JsonSetter(value = "after", nulls = Nulls.SKIP)
         public Builder after(Optional<Integer> after) {
@@ -333,7 +333,7 @@ public final class GetSubmissionsParams {
         }
 
         /**
-         * <p>The unique identifier of the submission that marks the end of the list. It allows you to receive only submissions with an ID less than the specified value.</p>
+         * <p>The unique identifier of the submission that marks the end of the list. It allows you to receive only submissions with an ID greater than the specified value.</p>
          */
         @JsonSetter(value = "before", nulls = Nulls.SKIP)
         public Builder before(Optional<Integer> before) {

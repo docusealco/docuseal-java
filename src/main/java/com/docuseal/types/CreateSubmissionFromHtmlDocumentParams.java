@@ -53,7 +53,7 @@ public final class CreateSubmissionFromHtmlDocumentParams {
     }
 
     /**
-     * @return Document name. Random uuid will be assigned when not specified.
+     * @return Document name. Submission or template name is used when not specified.
      */
     @JsonProperty("name")
     public Optional<String> getName() {
@@ -152,7 +152,7 @@ public final class CreateSubmissionFromHtmlDocumentParams {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>Document name. Random uuid will be assigned when not specified.</p>
+         * <p>Document name. Submission or template name is used when not specified.</p>
          */
         _FinalStage name(Optional<String> name);
 
@@ -309,7 +309,7 @@ public final class CreateSubmissionFromHtmlDocumentParams {
         }
 
         /**
-         * <p>Document name. Random uuid will be assigned when not specified.</p>
+         * <p>Document name. Submission or template name is used when not specified.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -319,7 +319,7 @@ public final class CreateSubmissionFromHtmlDocumentParams {
         }
 
         /**
-         * <p>Document name. Random uuid will be assigned when not specified.</p>
+         * <p>Document name. Submission or template name is used when not specified.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "name", nulls = Nulls.SKIP)

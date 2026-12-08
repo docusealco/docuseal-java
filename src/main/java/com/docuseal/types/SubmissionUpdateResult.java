@@ -225,8 +225,14 @@ public final class SubmissionUpdateResult {
         return submitters;
     }
 
-    @JsonProperty("template")
+    /**
+     * @return The template the submission was created from. <code>null</code> when the submission was created without a template.
+     */
+    @JsonIgnore
     public Optional<TemplateSummary> getTemplate() {
+        if (template == null) {
+            return Optional.empty();
+        }
         return template;
     }
 
@@ -293,6 +299,12 @@ public final class SubmissionUpdateResult {
     @JsonProperty("expire_at")
     private Optional<String> _getExpireAt() {
         return expireAt;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("template")
+    private Optional<TemplateSummary> _getTemplate() {
+        return template;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -492,9 +504,14 @@ public final class SubmissionUpdateResult {
 
         _FinalStage addAllSubmitters(List<SubmissionSubmitter> submitters);
 
+        /**
+         * <p>The template the submission was created from. <code>null</code> when the submission was created without a template.</p>
+         */
         _FinalStage template(Optional<TemplateSummary> template);
 
         _FinalStage template(TemplateSummary template);
+
+        _FinalStage template(Nullable<TemplateSummary> template);
 
         _FinalStage createdByUser(Optional<User> createdByUser);
 
@@ -768,12 +785,35 @@ public final class SubmissionUpdateResult {
             return this;
         }
 
+        /**
+         * <p>The template the submission was created from. <code>null</code> when the submission was created without a template.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage template(Nullable<TemplateSummary> template) {
+            if (template.isNull()) {
+                this.template = null;
+            } else if (template.isEmpty()) {
+                this.template = Optional.empty();
+            } else {
+                this.template = Optional.of(template.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The template the submission was created from. <code>null</code> when the submission was created without a template.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage template(TemplateSummary template) {
             this.template = Optional.ofNullable(template);
             return this;
         }
 
+        /**
+         * <p>The template the submission was created from. <code>null</code> when the submission was created without a template.</p>
+         */
         @java.lang.Override
         @JsonSetter(value = "template", nulls = Nulls.SKIP)
         public _FinalStage template(Optional<TemplateSummary> template) {

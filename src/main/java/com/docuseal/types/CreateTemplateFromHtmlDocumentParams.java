@@ -43,7 +43,7 @@ public final class CreateTemplateFromHtmlDocumentParams {
     }
 
     /**
-     * @return Document name. Random uuid will be assigned when not specified.
+     * @return Document name. Template name is used when not specified.
      */
     @JsonProperty("name")
     public Optional<String> getName() {
@@ -97,7 +97,7 @@ public final class CreateTemplateFromHtmlDocumentParams {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>Document name. Random uuid will be assigned when not specified.</p>
+         * <p>Document name. Template name is used when not specified.</p>
          */
         _FinalStage name(Optional<String> name);
 
@@ -134,7 +134,7 @@ public final class CreateTemplateFromHtmlDocumentParams {
         }
 
         /**
-         * <p>Document name. Random uuid will be assigned when not specified.</p>
+         * <p>Document name. Template name is used when not specified.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -144,7 +144,7 @@ public final class CreateTemplateFromHtmlDocumentParams {
         }
 
         /**
-         * <p>Document name. Random uuid will be assigned when not specified.</p>
+         * <p>Document name. Template name is used when not specified.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "name", nulls = Nulls.SKIP)

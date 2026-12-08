@@ -10,11 +10,37 @@ public final class SubmissionEventType {
     public static final SubmissionEventType COMPLETE_FORM =
             new SubmissionEventType(Value.COMPLETE_FORM, "complete_form");
 
-    public static final SubmissionEventType START_VERIFICATION =
-            new SubmissionEventType(Value.START_VERIFICATION, "start_verification");
+    public static final SubmissionEventType EMAIL_VERIFIED =
+            new SubmissionEventType(Value.EMAIL_VERIFIED, "email_verified");
+
+    public static final SubmissionEventType FAIL_SMS = new SubmissionEventType(Value.FAIL_SMS, "fail_sms");
 
     public static final SubmissionEventType COMPLAINT_EMAIL =
             new SubmissionEventType(Value.COMPLAINT_EMAIL, "complaint_email");
+
+    public static final SubmissionEventType API_COMPLETE_FORM =
+            new SubmissionEventType(Value.API_COMPLETE_FORM, "api_complete_form");
+
+    public static final SubmissionEventType START_FORM = new SubmissionEventType(Value.START_FORM, "start_form");
+
+    public static final SubmissionEventType SEND_SMS = new SubmissionEventType(Value.SEND_SMS, "send_sms");
+
+    public static final SubmissionEventType COMPLETE_KBA = new SubmissionEventType(Value.COMPLETE_KBA, "complete_kba");
+
+    public static final SubmissionEventType SEND2FA_SMS = new SubmissionEventType(Value.SEND2FA_SMS, "send_2fa_sms");
+
+    public static final SubmissionEventType COMPLETE_VERIFICATION =
+            new SubmissionEventType(Value.COMPLETE_VERIFICATION, "complete_verification");
+
+    public static final SubmissionEventType FAIL_KBA = new SubmissionEventType(Value.FAIL_KBA, "fail_kba");
+
+    public static final SubmissionEventType SEND_EMAIL = new SubmissionEventType(Value.SEND_EMAIL, "send_email");
+
+    public static final SubmissionEventType SEND2FA_EMAIL =
+            new SubmissionEventType(Value.SEND2FA_EMAIL, "send_2fa_email");
+
+    public static final SubmissionEventType START_VERIFICATION =
+            new SubmissionEventType(Value.START_VERIFICATION, "start_verification");
 
     public static final SubmissionEventType CLICK_SMS = new SubmissionEventType(Value.CLICK_SMS, "click_sms");
 
@@ -25,30 +51,21 @@ public final class SubmissionEventType {
     public static final SubmissionEventType PHONE_VERIFIED =
             new SubmissionEventType(Value.PHONE_VERIFIED, "phone_verified");
 
+    public static final SubmissionEventType DELEGATE_FORM =
+            new SubmissionEventType(Value.DELEGATE_FORM, "delegate_form");
+
     public static final SubmissionEventType CLICK_EMAIL = new SubmissionEventType(Value.CLICK_EMAIL, "click_email");
-
-    public static final SubmissionEventType API_COMPLETE_FORM =
-            new SubmissionEventType(Value.API_COMPLETE_FORM, "api_complete_form");
-
-    public static final SubmissionEventType START_FORM = new SubmissionEventType(Value.START_FORM, "start_form");
-
-    public static final SubmissionEventType SEND_SMS = new SubmissionEventType(Value.SEND_SMS, "send_sms");
 
     public static final SubmissionEventType DECLINE_FORM = new SubmissionEventType(Value.DECLINE_FORM, "decline_form");
 
-    public static final SubmissionEventType SEND2FA_SMS = new SubmissionEventType(Value.SEND2FA_SMS, "send_2fa_sms");
-
     public static final SubmissionEventType BOUNCE_EMAIL = new SubmissionEventType(Value.BOUNCE_EMAIL, "bounce_email");
 
-    public static final SubmissionEventType COMPLETE_VERIFICATION =
-            new SubmissionEventType(Value.COMPLETE_VERIFICATION, "complete_verification");
+    public static final SubmissionEventType START_KBA = new SubmissionEventType(Value.START_KBA, "start_kba");
 
     public static final SubmissionEventType SEND_REMINDER_EMAIL =
             new SubmissionEventType(Value.SEND_REMINDER_EMAIL, "send_reminder_email");
 
     public static final SubmissionEventType INVITE_PARTY = new SubmissionEventType(Value.INVITE_PARTY, "invite_party");
-
-    public static final SubmissionEventType SEND_EMAIL = new SubmissionEventType(Value.SEND_EMAIL, "send_email");
 
     private final Value value;
 
@@ -84,10 +101,32 @@ public final class SubmissionEventType {
         switch (value) {
             case COMPLETE_FORM:
                 return visitor.visitCompleteForm();
-            case START_VERIFICATION:
-                return visitor.visitStartVerification();
+            case EMAIL_VERIFIED:
+                return visitor.visitEmailVerified();
+            case FAIL_SMS:
+                return visitor.visitFailSms();
             case COMPLAINT_EMAIL:
                 return visitor.visitComplaintEmail();
+            case API_COMPLETE_FORM:
+                return visitor.visitApiCompleteForm();
+            case START_FORM:
+                return visitor.visitStartForm();
+            case SEND_SMS:
+                return visitor.visitSendSms();
+            case COMPLETE_KBA:
+                return visitor.visitCompleteKba();
+            case SEND2FA_SMS:
+                return visitor.visitSend2FaSms();
+            case COMPLETE_VERIFICATION:
+                return visitor.visitCompleteVerification();
+            case FAIL_KBA:
+                return visitor.visitFailKba();
+            case SEND_EMAIL:
+                return visitor.visitSendEmail();
+            case SEND2FA_EMAIL:
+                return visitor.visitSend2FaEmail();
+            case START_VERIFICATION:
+                return visitor.visitStartVerification();
             case CLICK_SMS:
                 return visitor.visitClickSms();
             case OPEN_EMAIL:
@@ -96,28 +135,20 @@ public final class SubmissionEventType {
                 return visitor.visitViewForm();
             case PHONE_VERIFIED:
                 return visitor.visitPhoneVerified();
+            case DELEGATE_FORM:
+                return visitor.visitDelegateForm();
             case CLICK_EMAIL:
                 return visitor.visitClickEmail();
-            case API_COMPLETE_FORM:
-                return visitor.visitApiCompleteForm();
-            case START_FORM:
-                return visitor.visitStartForm();
-            case SEND_SMS:
-                return visitor.visitSendSms();
             case DECLINE_FORM:
                 return visitor.visitDeclineForm();
-            case SEND2FA_SMS:
-                return visitor.visitSend2FaSms();
             case BOUNCE_EMAIL:
                 return visitor.visitBounceEmail();
-            case COMPLETE_VERIFICATION:
-                return visitor.visitCompleteVerification();
+            case START_KBA:
+                return visitor.visitStartKba();
             case SEND_REMINDER_EMAIL:
                 return visitor.visitSendReminderEmail();
             case INVITE_PARTY:
                 return visitor.visitInviteParty();
-            case SEND_EMAIL:
-                return visitor.visitSendEmail();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -129,10 +160,32 @@ public final class SubmissionEventType {
         switch (value) {
             case "complete_form":
                 return COMPLETE_FORM;
-            case "start_verification":
-                return START_VERIFICATION;
+            case "email_verified":
+                return EMAIL_VERIFIED;
+            case "fail_sms":
+                return FAIL_SMS;
             case "complaint_email":
                 return COMPLAINT_EMAIL;
+            case "api_complete_form":
+                return API_COMPLETE_FORM;
+            case "start_form":
+                return START_FORM;
+            case "send_sms":
+                return SEND_SMS;
+            case "complete_kba":
+                return COMPLETE_KBA;
+            case "send_2fa_sms":
+                return SEND2FA_SMS;
+            case "complete_verification":
+                return COMPLETE_VERIFICATION;
+            case "fail_kba":
+                return FAIL_KBA;
+            case "send_email":
+                return SEND_EMAIL;
+            case "send_2fa_email":
+                return SEND2FA_EMAIL;
+            case "start_verification":
+                return START_VERIFICATION;
             case "click_sms":
                 return CLICK_SMS;
             case "open_email":
@@ -141,28 +194,20 @@ public final class SubmissionEventType {
                 return VIEW_FORM;
             case "phone_verified":
                 return PHONE_VERIFIED;
+            case "delegate_form":
+                return DELEGATE_FORM;
             case "click_email":
                 return CLICK_EMAIL;
-            case "api_complete_form":
-                return API_COMPLETE_FORM;
-            case "start_form":
-                return START_FORM;
-            case "send_sms":
-                return SEND_SMS;
             case "decline_form":
                 return DECLINE_FORM;
-            case "send_2fa_sms":
-                return SEND2FA_SMS;
             case "bounce_email":
                 return BOUNCE_EMAIL;
-            case "complete_verification":
-                return COMPLETE_VERIFICATION;
+            case "start_kba":
+                return START_KBA;
             case "send_reminder_email":
                 return SEND_REMINDER_EMAIL;
             case "invite_party":
                 return INVITE_PARTY;
-            case "send_email":
-                return SEND_EMAIL;
             default:
                 return new SubmissionEventType(Value.UNKNOWN, value);
         }
@@ -175,11 +220,15 @@ public final class SubmissionEventType {
 
         COMPLAINT_EMAIL,
 
+        FAIL_SMS,
+
         SEND_REMINDER_EMAIL,
 
         SEND_SMS,
 
         SEND2FA_SMS,
+
+        SEND2FA_EMAIL,
 
         OPEN_EMAIL,
 
@@ -189,11 +238,19 @@ public final class SubmissionEventType {
 
         PHONE_VERIFIED,
 
+        EMAIL_VERIFIED,
+
         START_FORM,
 
         START_VERIFICATION,
 
         COMPLETE_VERIFICATION,
+
+        START_KBA,
+
+        COMPLETE_KBA,
+
+        FAIL_KBA,
 
         VIEW_FORM,
 
@@ -202,6 +259,8 @@ public final class SubmissionEventType {
         COMPLETE_FORM,
 
         DECLINE_FORM,
+
+        DELEGATE_FORM,
 
         API_COMPLETE_FORM,
 
@@ -215,11 +274,15 @@ public final class SubmissionEventType {
 
         T visitComplaintEmail();
 
+        T visitFailSms();
+
         T visitSendReminderEmail();
 
         T visitSendSms();
 
         T visitSend2FaSms();
+
+        T visitSend2FaEmail();
 
         T visitOpenEmail();
 
@@ -229,11 +292,19 @@ public final class SubmissionEventType {
 
         T visitPhoneVerified();
 
+        T visitEmailVerified();
+
         T visitStartForm();
 
         T visitStartVerification();
 
         T visitCompleteVerification();
+
+        T visitStartKba();
+
+        T visitCompleteKba();
+
+        T visitFailKba();
 
         T visitViewForm();
 
@@ -242,6 +313,8 @@ public final class SubmissionEventType {
         T visitCompleteForm();
 
         T visitDeclineForm();
+
+        T visitDelegateForm();
 
         T visitApiCompleteForm();
 

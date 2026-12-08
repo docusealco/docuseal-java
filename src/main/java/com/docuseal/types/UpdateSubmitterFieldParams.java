@@ -31,8 +31,6 @@ public final class UpdateSubmitterFieldParams {
 
     private final Optional<Boolean> required;
 
-    private final Optional<UpdateSubmitterFieldValidationParams> validation;
-
     private final Optional<UpdateSubmitterFieldPreferencesParams> preferences;
 
     private final Map<String, Object> additionalProperties;
@@ -43,7 +41,6 @@ public final class UpdateSubmitterFieldParams {
             Optional<String> value,
             Optional<Boolean> readonly,
             Optional<Boolean> required,
-            Optional<UpdateSubmitterFieldValidationParams> validation,
             Optional<UpdateSubmitterFieldPreferencesParams> preferences,
             Map<String, Object> additionalProperties) {
         this.name = name;
@@ -51,7 +48,6 @@ public final class UpdateSubmitterFieldParams {
         this.value = value;
         this.readonly = readonly;
         this.required = required;
-        this.validation = validation;
         this.preferences = preferences;
         this.additionalProperties = additionalProperties;
     }
@@ -93,11 +89,6 @@ public final class UpdateSubmitterFieldParams {
         return required;
     }
 
-    @JsonProperty("validation")
-    public Optional<UpdateSubmitterFieldValidationParams> getValidation() {
-        return validation;
-    }
-
     @JsonProperty("preferences")
     public Optional<UpdateSubmitterFieldPreferencesParams> getPreferences() {
         return preferences;
@@ -120,20 +111,12 @@ public final class UpdateSubmitterFieldParams {
                 && value.equals(other.value)
                 && readonly.equals(other.readonly)
                 && required.equals(other.required)
-                && validation.equals(other.validation)
                 && preferences.equals(other.preferences);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(
-                this.name,
-                this.defaultValue,
-                this.value,
-                this.readonly,
-                this.required,
-                this.validation,
-                this.preferences);
+        return Objects.hash(this.name, this.defaultValue, this.value, this.readonly, this.required, this.preferences);
     }
 
     @java.lang.Override
@@ -186,10 +169,6 @@ public final class UpdateSubmitterFieldParams {
 
         _FinalStage required(Boolean required);
 
-        _FinalStage validation(Optional<UpdateSubmitterFieldValidationParams> validation);
-
-        _FinalStage validation(UpdateSubmitterFieldValidationParams validation);
-
         _FinalStage preferences(Optional<UpdateSubmitterFieldPreferencesParams> preferences);
 
         _FinalStage preferences(UpdateSubmitterFieldPreferencesParams preferences);
@@ -200,8 +179,6 @@ public final class UpdateSubmitterFieldParams {
         private String name;
 
         private Optional<UpdateSubmitterFieldPreferencesParams> preferences = Optional.empty();
-
-        private Optional<UpdateSubmitterFieldValidationParams> validation = Optional.empty();
 
         private Optional<Boolean> required = Optional.empty();
 
@@ -223,7 +200,6 @@ public final class UpdateSubmitterFieldParams {
             value(other.getValue());
             readonly(other.getReadonly());
             required(other.getRequired());
-            validation(other.getValidation());
             preferences(other.getPreferences());
             return this;
         }
@@ -249,19 +225,6 @@ public final class UpdateSubmitterFieldParams {
         @JsonSetter(value = "preferences", nulls = Nulls.SKIP)
         public _FinalStage preferences(Optional<UpdateSubmitterFieldPreferencesParams> preferences) {
             this.preferences = preferences;
-            return this;
-        }
-
-        @java.lang.Override
-        public _FinalStage validation(UpdateSubmitterFieldValidationParams validation) {
-            this.validation = Optional.ofNullable(validation);
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter(value = "validation", nulls = Nulls.SKIP)
-        public _FinalStage validation(Optional<UpdateSubmitterFieldValidationParams> validation) {
-            this.validation = validation;
             return this;
         }
 
@@ -341,7 +304,7 @@ public final class UpdateSubmitterFieldParams {
         @java.lang.Override
         public UpdateSubmitterFieldParams build() {
             return new UpdateSubmitterFieldParams(
-                    name, defaultValue, value, readonly, required, validation, preferences, additionalProperties);
+                    name, defaultValue, value, readonly, required, preferences, additionalProperties);
         }
 
         @java.lang.Override

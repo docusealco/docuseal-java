@@ -4,7 +4,7 @@
              Optional<LogConfig> logging) {
          this.environment = environment;
          this.headers = new HashMap<>();
-+        this.headers.put("User-Agent", "DocuSeal Java v1.0.2");
++        this.headers.put("User-Agent", "DocuSeal Java v1.0.3");
          this.headers.putAll(headers);
          this.headerSuppliers = headerSuppliers;
          this.httpClient = httpClient;

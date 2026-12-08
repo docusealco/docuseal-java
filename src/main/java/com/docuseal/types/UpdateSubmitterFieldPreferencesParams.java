@@ -133,7 +133,7 @@ public final class UpdateSubmitterFieldPreferencesParams {
     }
 
     /**
-     * @return The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY).<br>- Signature field: accepts drawn, typed, drawn_or_typed (default), or upload.<br>- Number field: accepts currency formats such as usd, eur, gbp.
+     * @return The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY for US English accounts, DD/MM/YYYY for others).<br>- Signature field: accepts drawn, typed, drawn_or_typed, drawn_or_upload, or upload (all options are available by default).<br>- Number field: accepts currency formats such as usd, eur, gbp.
      */
     @JsonProperty("format")
     public Optional<String> getFormat() {
@@ -157,7 +157,7 @@ public final class UpdateSubmitterFieldPreferencesParams {
     }
 
     /**
-     * @return Set <code>true</code> to make sensitive data masked on the document.
+     * @return Set <code>true</code> to make sensitive data masked on the document. Pass a number to keep the first characters visible (e.g., 4), or a negative number to keep the last ones (e.g., -4).
      */
     @JsonProperty("mask")
     public Optional<UpdateSubmitterFieldPreferencesParamsMask> getMask() {
@@ -371,7 +371,7 @@ public final class UpdateSubmitterFieldPreferencesParams {
         }
 
         /**
-         * <p>The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY).<br>- Signature field: accepts drawn, typed, drawn_or_typed (default), or upload.<br>- Number field: accepts currency formats such as usd, eur, gbp.</p>
+         * <p>The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY for US English accounts, DD/MM/YYYY for others).<br>- Signature field: accepts drawn, typed, drawn_or_typed, drawn_or_upload, or upload (all options are available by default).<br>- Number field: accepts currency formats such as usd, eur, gbp.</p>
          */
         @JsonSetter(value = "format", nulls = Nulls.SKIP)
         public Builder format(Optional<String> format) {
@@ -413,7 +413,7 @@ public final class UpdateSubmitterFieldPreferencesParams {
         }
 
         /**
-         * <p>Set <code>true</code> to make sensitive data masked on the document.</p>
+         * <p>Set <code>true</code> to make sensitive data masked on the document. Pass a number to keep the first characters visible (e.g., 4), or a negative number to keep the last ones (e.g., -4).</p>
          */
         @JsonSetter(value = "mask", nulls = Nulls.SKIP)
         public Builder mask(Optional<UpdateSubmitterFieldPreferencesParamsMask> mask) {

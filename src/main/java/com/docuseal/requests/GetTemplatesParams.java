@@ -120,7 +120,7 @@ public final class GetTemplatesParams {
     }
 
     /**
-     * @return The unique identifier of the template to start the list from. It allows you to receive only templates with an ID greater than the specified value. Pass ID value from the <code>pagination.next</code> response to load the next batch of templates.
+     * @return The unique identifier of the template to start the list from. It allows you to receive only templates with an ID less than the specified value. Pass ID value from the <code>pagination.next</code> response to load the next batch of templates.
      */
     @JsonProperty("after")
     public Optional<Integer> getAfter() {
@@ -128,7 +128,7 @@ public final class GetTemplatesParams {
     }
 
     /**
-     * @return The unique identifier of the template to end the list with. It allows you to receive only templates with an ID less than the specified value.
+     * @return The unique identifier of the template to end the list with. It allows you to receive only templates with an ID greater than the specified value.
      */
     @JsonProperty("before")
     public Optional<Integer> getBefore() {
@@ -318,7 +318,7 @@ public final class GetTemplatesParams {
         }
 
         /**
-         * <p>The unique identifier of the template to start the list from. It allows you to receive only templates with an ID greater than the specified value. Pass ID value from the <code>pagination.next</code> response to load the next batch of templates.</p>
+         * <p>The unique identifier of the template to start the list from. It allows you to receive only templates with an ID less than the specified value. Pass ID value from the <code>pagination.next</code> response to load the next batch of templates.</p>
          */
         @JsonSetter(value = "after", nulls = Nulls.SKIP)
         public Builder after(Optional<Integer> after) {
@@ -332,7 +332,7 @@ public final class GetTemplatesParams {
         }
 
         /**
-         * <p>The unique identifier of the template to end the list with. It allows you to receive only templates with an ID less than the specified value.</p>
+         * <p>The unique identifier of the template to end the list with. It allows you to receive only templates with an ID greater than the specified value.</p>
          */
         @JsonSetter(value = "before", nulls = Nulls.SKIP)
         public Builder before(Optional<Integer> before) {

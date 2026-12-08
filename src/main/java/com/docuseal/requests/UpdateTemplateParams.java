@@ -23,6 +23,8 @@ import java.util.Optional;
 public final class UpdateTemplateParams {
     private final Optional<String> name;
 
+    private final Optional<String> externalId;
+
     private final Optional<String> folderName;
 
     private final Optional<List<String>> roles;
@@ -33,11 +35,13 @@ public final class UpdateTemplateParams {
 
     private UpdateTemplateParams(
             Optional<String> name,
+            Optional<String> externalId,
             Optional<String> folderName,
             Optional<List<String>> roles,
             Optional<Boolean> archived,
             Map<String, Object> additionalProperties) {
         this.name = name;
+        this.externalId = externalId;
         this.folderName = folderName;
         this.roles = roles;
         this.archived = archived;
@@ -50,6 +54,14 @@ public final class UpdateTemplateParams {
     @JsonProperty("name")
     public Optional<String> getName() {
         return name;
+    }
+
+    /**
+     * @return Your application-specific unique string key to identify this template within your app.
+     */
+    @JsonProperty("external_id")
+    public Optional<String> getExternalId() {
+        return externalId;
     }
 
     /**
@@ -89,6 +101,7 @@ public final class UpdateTemplateParams {
 
     private boolean equalTo(UpdateTemplateParams other) {
         return name.equals(other.name)
+                && externalId.equals(other.externalId)
                 && folderName.equals(other.folderName)
                 && roles.equals(other.roles)
                 && archived.equals(other.archived);
@@ -96,7 +109,7 @@ public final class UpdateTemplateParams {
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.name, this.folderName, this.roles, this.archived);
+        return Objects.hash(this.name, this.externalId, this.folderName, this.roles, this.archived);
     }
 
     @java.lang.Override
@@ -112,6 +125,8 @@ public final class UpdateTemplateParams {
     public static final class Builder {
         private Optional<String> name = Optional.empty();
 
+        private Optional<String> externalId = Optional.empty();
+
         private Optional<String> folderName = Optional.empty();
 
         private Optional<List<String>> roles = Optional.empty();
@@ -125,6 +140,7 @@ public final class UpdateTemplateParams {
 
         public Builder from(UpdateTemplateParams other) {
             name(other.getName());
+            externalId(other.getExternalId());
             folderName(other.getFolderName());
             roles(other.getRoles());
             archived(other.getArchived());
@@ -142,6 +158,20 @@ public final class UpdateTemplateParams {
 
         public Builder name(String name) {
             this.name = Optional.ofNullable(name);
+            return this;
+        }
+
+        /**
+         * <p>Your application-specific unique string key to identify this template within your app.</p>
+         */
+        @JsonSetter(value = "external_id", nulls = Nulls.SKIP)
+        public Builder externalId(Optional<String> externalId) {
+            this.externalId = externalId;
+            return this;
+        }
+
+        public Builder externalId(String externalId) {
+            this.externalId = Optional.ofNullable(externalId);
             return this;
         }
 
@@ -188,7 +218,7 @@ public final class UpdateTemplateParams {
         }
 
         public UpdateTemplateParams build() {
-            return new UpdateTemplateParams(name, folderName, roles, archived, additionalProperties);
+            return new UpdateTemplateParams(name, externalId, folderName, roles, archived, additionalProperties);
         }
 
         public Builder additionalProperty(String key, Object value) {
